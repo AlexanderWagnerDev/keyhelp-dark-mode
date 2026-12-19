@@ -1,0 +1,23 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "github>OpenRTMP/.github:renovate-preset"
+  ],
+  "baseBranchPatterns": [
+    "$default"
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "clean-css-cli version installed globally by the minify workflow",
+      "managerFilePatterns": [
+        "/^\\.github/workflows/minify\\.yml$/"
+      ],
+      "matchStrings": [
+        "npm install --global --ignore-scripts (?<depName>clean-css-cli)@(?<currentValue>\\d+\\.\\d+\\.\\d+)"
+      ],
+      "datasourceTemplate": "npm",
+      "versioningTemplate": "npm"
+    }
+  ]
+}
