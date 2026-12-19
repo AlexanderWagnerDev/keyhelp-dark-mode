@@ -31,7 +31,7 @@ If the theme does not show up immediately, clear the template cache (via the too
 
 ## Customization
 
-All colors are defined as CSS variables in the `:root` block at the top of `style.css`, so most adjustments only need a change there:
+The main colors are defined as CSS variables in the `:root` block at the top of `style.css`, so most adjustments only need a change there (a few one-off shades, such as the code syntax colors, are set directly in their rules):
 
 - `--bg-*` – background colors (page, cards, tables, hover states)  
 - `--text-*` – text colors  
@@ -76,7 +76,7 @@ Falls die Änderungen nicht sofort sichtbar sind, ggf. den Template‑Cache leer
 
 ## Anpassung
 
-Alle Farben sind als CSS‑Variablen im `:root`‑Block am Anfang der `style.css` definiert, daher reicht für die meisten Anpassungen eine Änderung dort:
+Die wichtigsten Farben sind als CSS‑Variablen im `:root`‑Block am Anfang der `style.css` definiert, daher reicht für die meisten Anpassungen eine Änderung dort (einzelne Farbtöne, z. B. die Syntax‑Farben der Code‑Editoren, stehen direkt in den jeweiligen Regeln):
 
 - `--bg-*` – Hintergrundfarben (Seite, Cards, Tabellen, Hover‑Zustände)  
 - `--text-*` – Textfarben  
