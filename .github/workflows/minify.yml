@@ -1,0 +1,70 @@
+name: Minify CSS
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - '**/*.css'
+      - '!**/*.min.css'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  minify:
+    if: github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/main'
+    name: Minify CSS
+    runs-on: avrea-ubuntu-26.04
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26'
+
+      - name: Install minification tools
+        # --ignore-scripts keeps a compromised package release from running
+        # install hooks on the runner; clean-css does not need them.
+        # The version is pinned and kept current by Renovate (see renovate.json).
+        run: npm install --global --ignore-scripts clean-css-cli@5.6.3
+
+      - name: Minify CSS files
+        run: |
+          find . \
+            -type f \
+            -name '*.css' \
+            ! -name '*.min.css' \
+            ! -path './.git/*' \
+            ! -path './.github/*' \
+            ! -path './node_modules/*' \
+            | while read -r file; do
+              minfile="${file%.css}.min.css"
+              echo "Minifying CSS: $file -> $minfile"
+              cleancss \
+                --output "$minfile" \
+                "$file"
+            done
+
+      - name: Commit and push minified files
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          # Stage only the generated artifacts. `git add -A` would also publish
+          # any file a compromised install script happened to modify.
+          git add -- ':(glob)**/*.min.css'
+          if git diff --cached --quiet; then
+            echo "Nothing to commit"
+          else
+            git commit -m "Auto-minify: update .min.css files [skip ci]"
+            git push
+          fi

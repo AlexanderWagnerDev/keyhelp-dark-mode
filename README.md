@@ -26,7 +26,8 @@ If the theme does not show up immediately, clear the template cache (via the too
 
 ## Files
 
-- `style.css` – main stylesheet containing all dark mode adjustments for KeyHelp.
+- `style.css` – main stylesheet containing all dark mode adjustments for KeyHelp.  
+- `style.min.css` – minified version of `style.css`, generated automatically by a GitHub workflow on every change to `main`. Use it if you want to keep the “Additional CSS” field small.
 
 ## Customization
 
@@ -70,7 +71,8 @@ Falls die Änderungen nicht sofort sichtbar sind, ggf. den Template‑Cache leer
 
 ## Dateien
 
-- `style.css` – Hauptstylesheet mit allen Dark‑Mode‑Anpassungen für KeyHelp.
+- `style.css` – Hauptstylesheet mit allen Dark‑Mode‑Anpassungen für KeyHelp.  
+- `style.min.css` – minifizierte Version der `style.css`, wird bei jeder Änderung auf `main` automatisch von einem GitHub‑Workflow erzeugt. Praktisch, wenn das Feld „Zusätzliches CSS“ möglichst klein bleiben soll.
 
 ## Anpassung
 
