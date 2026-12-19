@@ -11,24 +11,24 @@
     --bg-hover: #262626;
     --bg-active: #303030;
     --bg-editor: #1e1e1e;
-    
+
     --border-primary: #2a2a2a;
     --border-secondary: #2b2b2b;
     --border-hover: #3a3a3a;
     --border-active: #4a4a4a;
-    
+
     --text-primary: #e5e5e5;
     --text-secondary: #d4d4d4;
     --text-tertiary: #cfcfcf;
     --text-muted: #9ca3af;
     --text-disabled: #8f8f8f;
     --text-white: #ffffff;
-    
+
     --accent-primary: #4da3ff;
     --accent-hover: #79b8ff;
     --accent-button: #3d7dd9;
     --accent-button-hover: #3267b0;
-    
+
     --success: #15803d;
     --success-text: #bbf7d0;
     --danger: #b91c1c;
@@ -37,9 +37,20 @@
     --warning-text: #fed7aa;
     --info: #0284c7;
     --info-text: #bae6fd;
-    
+
     --shadow-modal: 0 12px 35px rgba(0, 0, 0, 0.55);
-    --focus-ring: 0 0 0 0.15rem rgba(77, 163, 255, 0.35);
+    --focus-ring: 0 0 0 0.2rem rgba(77, 163, 255, 0.25);
+
+    --input-bg: #1a1a1a;
+    --input-bg-hover: #1d1d1d;
+    --input-bg-focus: #1f1f1f;
+    --input-border: #404040;
+    --input-border-hover: #505050;
+    --text-placeholder: #888888;
+    --scrollbar-thumb-hover: #5a5a5a;
+
+    /* Native controls (scrollbars, date pickers, checkboxes) in dark */
+    color-scheme: dark;
 }
 
 /* ========== BASE ========== */
@@ -48,12 +59,16 @@ body {
     background-color: var(--bg-primary) !important;
 }
 
-a:not(.btn) {
+html {
+    scrollbar-color: var(--border-active) var(--bg-primary);
+}
+
+a:not(.btn):not(.button) {
     color: var(--accent-primary);
 }
 
-a:hover,
-a:focus {
+a:not(.btn):not(.button):hover,
+a:not(.btn):not(.button):focus {
     color: var(--accent-hover);
 }
 
@@ -173,8 +188,8 @@ input[type="tel"],
 input[type="date"],
 input[type="time"],
 input[type="datetime-local"] {
-    background-color: #1a1a1a !important;
-    border: 1px solid #404040 !important;
+    background-color: var(--input-bg) !important;
+    border: 1px solid var(--input-border) !important;
     color: var(--text-primary) !important;
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
@@ -183,7 +198,7 @@ input[type="datetime-local"] {
 .form-control::placeholder,
 textarea::placeholder,
 input::placeholder {
-    color: #888888 !important;
+    color: var(--text-placeholder) !important;
     opacity: 1;
 }
 
@@ -202,9 +217,9 @@ input[type="tel"]:focus,
 input[type="date"]:focus,
 input[type="time"]:focus,
 input[type="datetime-local"]:focus {
-    background-color: #1f1f1f !important;
+    background-color: var(--input-bg-focus) !important;
     border-color: var(--accent-primary) !important;
-    box-shadow: 0 0 0 0.2rem rgba(77, 163, 255, 0.25) !important;
+    box-shadow: var(--focus-ring) !important;
     color: var(--text-white) !important;
     outline: none;
 }
@@ -214,9 +229,9 @@ input[type="datetime-local"]:focus {
 .custom-select:hover:not(:disabled):not(:focus),
 textarea:hover:not(:disabled):not(:focus),
 select:hover:not(:disabled):not(:focus),
-input:hover:not(:disabled):not(:focus) {
-    border-color: #505050 !important;
-    background-color: #1d1d1d !important;
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="image"]):not([type="hidden"]):hover:not(:disabled):not(:focus):not([readonly]) {
+    border-color: var(--input-border-hover) !important;
+    background-color: var(--input-bg-hover) !important;
 }
 
 /* Labels */
@@ -248,7 +263,7 @@ select[readonly] {
     background-color: #151515 !important;
     color: #a0a0a0 !important;
     border-color: #353535 !important;
-    cursor: not-allowed;
+    cursor: default;
 }
 
 /* Disabled State */
@@ -259,7 +274,7 @@ select[disabled],
 .custom-select:disabled {
     background-color: #0f0f0f !important;
     color: #666666 !important;
-    border-color: #2a2a2a !important;
+    border-color: var(--border-primary) !important;
     cursor: not-allowed;
     opacity: 0.6;
 }
@@ -267,7 +282,7 @@ select[disabled],
 /* Input Group Addons */
 .input-group-text {
     background-color: #252525 !important;
-    border-color: #404040 !important;
+    border-color: var(--input-border) !important;
     color: #b0b0b0 !important;
 }
 
@@ -280,9 +295,18 @@ select:not([multiple]) {
     padding-right: 2.5rem !important;
 }
 
+/* Bulma draws its own arrow via .select::after – avoid a second one */
+.select select {
+    background-image: none !important;
+}
+
+.select:not(.is-multiple):not(.is-loading)::after {
+    border-color: var(--text-placeholder) !important;
+}
+
 /* Select Options */
 select option {
-    background-color: #1a1a1a !important;
+    background-color: var(--input-bg) !important;
     color: var(--text-primary) !important;
 }
 
@@ -371,8 +395,8 @@ textarea.is-valid {
 .input,
 .textarea,
 .select select {
-    background-color: #1a1a1a !important;
-    border-color: #404040 !important;
+    background-color: var(--input-bg) !important;
+    border-color: var(--input-border) !important;
     color: var(--text-primary) !important;
 }
 
@@ -382,13 +406,13 @@ textarea.is-valid {
 .input.is-focused,
 .textarea.is-focused {
     border-color: var(--accent-primary) !important;
-    box-shadow: 0 0 0 0.125em rgba(77, 163, 255, 0.25) !important;
+    box-shadow: var(--focus-ring) !important;
 }
 
 .input:hover:not(:disabled),
 .textarea:hover:not(:disabled),
 .select select:hover:not(:disabled) {
-    border-color: #505050 !important;
+    border-color: var(--input-border-hover) !important;
 }
 
 /* Number Input Spinner Buttons */
@@ -459,9 +483,9 @@ input[type="search"]::-webkit-search-cancel-button {
 /* Disabled state */
 .btn[disabled],
 .btn.disabled,
-input[disabled],
-textarea[disabled],
-fieldset[disabled] .btn {
+fieldset[disabled] .btn,
+.button[disabled],
+fieldset[disabled] .button {
     background-color: var(--border-primary) !important;
     color: var(--text-disabled) !important;
     border-color: var(--border-hover) !important;
@@ -641,7 +665,7 @@ body.default-mode > main > section.hero.is-primary.is-fullheight {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background-color: #5a5a5a;
+    background-color: var(--scrollbar-thumb-hover);
 }
 
 /* ========== BREADCRUMB & TITLES ========== */
@@ -663,7 +687,8 @@ input[type="radio"] + label {
 
 input[type="checkbox"] + label:hover,
 input[type="radio"] + label:hover,
-label:hover {
+label.checkbox:hover,
+label.radio:hover {
     color: var(--text-white) !important;
 }
 
@@ -713,16 +738,35 @@ code {
     color: var(--text-primary) !important;
 }
 
-.ace_editor .ace_marker-layer .ace_active-line {
-    background: #222222 !important;
-}
-
 .ace_editor .ace_selection {
     background: rgba(77, 163, 255, 0.35) !important;
 }
 
 .ace_editor .ace_cursor {
     color: var(--text-white) !important;
+}
+
+.ace_editor .ace_gutter {
+    background-color: var(--bg-tertiary) !important;
+    color: #858585 !important;
+}
+
+.ace_editor .ace_gutter-active-line,
+.ace_editor .ace_marker-layer .ace_active-line {
+    background-color: #222222 !important;
+}
+
+.ace_editor .ace_print-margin {
+    background-color: var(--border-primary) !important;
+}
+
+.ace_editor .ace_marker-layer .ace_bracket {
+    border-color: var(--border-active) !important;
+}
+
+.ace_editor .ace_indent-guide {
+    background: none !important;
+    box-shadow: inset 1px 0 0 var(--border-primary);
 }
 
 /* ========== CODEMIRROR EDITOR ========== */
@@ -806,12 +850,12 @@ code {
 
 .CodeMirror-vscrollbar::-webkit-scrollbar-thumb:hover,
 .CodeMirror-hscrollbar::-webkit-scrollbar-thumb:hover {
-    background-color: #5a5a5a;
+    background-color: var(--scrollbar-thumb-hover);
 }
 
 /* ========== CODEMIRROR SIMPLESCROLL ========== */
 
-/* Vertikale Scrollbar */
+/* Vertical scrollbar */
 .CodeMirror-simplescroll-vertical {
     width: 10px !important;
     background-color: var(--bg-editor) !important;
@@ -825,10 +869,10 @@ code {
 }
 
 .CodeMirror-simplescroll-vertical div:hover {
-    background-color: #5a5a5a !important;
+    background-color: var(--scrollbar-thumb-hover) !important;
 }
 
-/* Horizontale Scrollbar */
+/* Horizontal scrollbar */
 .CodeMirror-simplescroll-horizontal {
     height: 10px !important;
     background-color: var(--bg-editor) !important;
@@ -842,7 +886,7 @@ code {
 }
 
 .CodeMirror-simplescroll-horizontal div:hover {
-    background-color: #5a5a5a !important;
+    background-color: var(--scrollbar-thumb-hover) !important;
 }
 
 .CodeMirror-simplescroll-horizontal + .CodeMirror-simplescroll-vertical {
@@ -913,6 +957,8 @@ code {
     border-color: var(--border-primary);
 }
 
+/* Action buttons inside content areas keep their light background,
+   so their icons/text need a dark color */
 .content .button span,
 .content .button span i {
     color: var(--bg-active) !important;

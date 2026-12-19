@@ -10,7 +10,8 @@ A CSS theme that turns the KeyHelp interface into a dark, neutral gray style wit
 - Unified table design for system information and lists  
 - Dark form inputs, selects and textareas  
 - Proper styling for disabled buttons and inputs  
-- Customized colors for the built‑in Ace code editor  
+- Customized colors for the built‑in Ace and CodeMirror code editors  
+- Dark native controls and scrollbars (Chrome, Edge, Firefox, Safari)  
 - Improved tabs, breadcrumbs, badges and tooltips  
 
 ## Installation
@@ -29,12 +30,15 @@ If the theme does not show up immediately, clear the template cache (via the too
 
 ## Customization
 
-You can easily adapt the theme:
+All colors are defined as CSS variables in the `:root` block at the top of `style.css`, so most adjustments only need a change there:
 
-- Change the base background color in the `html, body` rule.  
-- Adjust the link accent colors in the `a` and `a:hover` rules.  
-- Tweak card and table colors in the `.card`, `.panel` and `.table` sections.  
-- Modify code syntax colors in the `Ace editor` section.
+- `--bg-*` – background colors (page, cards, tables, hover states)  
+- `--text-*` – text colors  
+- `--accent-*` – link and button accent colors  
+- `--input-*` – form field colors  
+- `--success`, `--danger`, `--warning`, `--info` – alert colors  
+
+Code syntax colors can be changed in the `ACE EDITOR` and `CODEMIRROR EDITOR` sections.
 
 ---
 
@@ -50,7 +54,8 @@ CSS‑Theme, das die KeyHelp‑Oberfläche in einen dunklen, neutralen Graustil 
 - Einheitliches Tabellendesign für Systeminformationen und Listen  
 - Dunkle Formularfelder, Selects und Textareas  
 - Angepasste Darstellung von deaktivierten Buttons und Eingabefeldern  
-- Eigene Farben für den integrierten Ace‑Code‑Editor  
+- Eigene Farben für die integrierten Code‑Editoren Ace und CodeMirror  
+- Dunkle native Bedienelemente und Scrollbars (Chrome, Edge, Firefox, Safari)  
 - Überarbeitete Tabs, Breadcrumbs, Badges und Tooltips  
 
 ## Installation
@@ -69,9 +74,12 @@ Falls die Änderungen nicht sofort sichtbar sind, ggf. den Template‑Cache leer
 
 ## Anpassung
 
-Das Theme lässt sich leicht weiter anpassen:
+Alle Farben sind als CSS‑Variablen im `:root`‑Block am Anfang der `style.css` definiert, daher reicht für die meisten Anpassungen eine Änderung dort:
 
-- Basis‑Hintergrundfarbe in der Regel `html, body` ändern.  
-- Link‑Akzentfarben in den Regeln `a` und `a:hover` anpassen.  
-- Farben für Cards und Tabellen in den Abschnitten `.card`, `.panel` und `.table` tweaken.  
-- Syntax‑Farben im Abschnitt **Ace‑Editor** nach eigenen Vorlieben ändern.
+- `--bg-*` – Hintergrundfarben (Seite, Cards, Tabellen, Hover‑Zustände)  
+- `--text-*` – Textfarben  
+- `--accent-*` – Akzentfarben für Links und Buttons  
+- `--input-*` – Farben der Formularfelder  
+- `--success`, `--danger`, `--warning`, `--info` – Farben der Hinweise/Alerts  
+
+Syntax‑Farben lassen sich in den Abschnitten `ACE EDITOR` und `CODEMIRROR EDITOR` ändern.
